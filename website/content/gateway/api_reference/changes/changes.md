@@ -20,10 +20,15 @@ Starting TBD, for debits for person-to-person money transfers:
 See [Debits](#debits), [Sender information](#sender_information), [Recipient information](#recipient_information) and [Debit refunds](#debit_refunds) for details.
 
 #### Addition of person-to-person parameters to credits
-Starting TBD, credits completing a person-to-person money transfer must contain
-`funding_transaction_id`, sender information, `sender[account_number]`,
-`sender[source_of_funds]` and `recipient[name]`. See
-[Person-to-person money transfers](#credits) for details.
+Starting TBD, every credit from a merchant set up for person-to-person money
+transfers is a person-to-person money transfer. `debit[id]` links the credit to
+the Clearhaus debit that funded it, and `funding_transaction_id` to a funding
+transaction with another acquirer. Sender information, including
+`sender[account_number]` and `sender[source_of_funds]`, and recipient
+information are required, but are taken from the debit if `debit[id]` is
+present. See [Credits](#credits),
+[Sender information](#credit_sender_information) and
+[Recipient information](#credit_recipient_information) for details.
 
 #### Addition of Account Name Validation
 Starting 2026-11-20, a new `validations` resource can be used to check whether a

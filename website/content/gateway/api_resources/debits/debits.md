@@ -18,5 +18,5 @@ Information about sender and recipient is required for debits under certain circ
 {{% /notice %}}
 
 {{% notice %}}
-**Notice**: For person-to-person money transfers, `text_on_statement` is not allowed. The sender's bank statement shows `<abbreviation>*<recipient name>`, e.g. `ABCD*Doe Jane A.`
+**Notice**: For merchants set up for person-to-person money transfers, every debit is a person-to-person money transfer. `text_on_statement` is not allowed. The sender's bank statement shows `<abbreviation>*<recipient name>`, e.g. `ABCD*Doe Jane A.`
 {{% /notice %}}
