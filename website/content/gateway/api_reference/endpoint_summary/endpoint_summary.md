@@ -31,6 +31,9 @@ https://gateway.clearhaus.com/credits
 # validations
 https://gateway.clearhaus.com/validations
 
+# lookups
+https://gateway.clearhaus.com/lookups
+
 # account
 https://gateway.clearhaus.com/account
 ```

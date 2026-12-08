@@ -8,7 +8,36 @@ weight: 149
 ## Transfer money between persons
 A [person-to-person money transfer](#person_to_person_transfers) moves money from a sender's card to a recipient's card in two steps: a debit on the sender's card and a credit on the recipient's card.
 
-The following will debit EUR 100.00 from the sender's card for a transfer to the recipient's card 4111111111111112:
+If the sender knows the recipient by a phone number or email address, first find the recipient's card with a [lookup](#lookups):
+```shell
+curl -X POST https://gateway.test.clearhaus.com/lookups \
+     -u <your-api-key>: \
+     -d "alias[type]=phone_number" \
+     -d "alias[value]=4512345678"  \
+     -H "Signature: <signing-api-key> RS256-hex <signature>"
+```
+Example response (snippet):
+```json
+{
+    "id": "2f8b6d4e-0a1c-4e3b-9d5f-7c6a8b0e1d2f",
+    "status": {
+        "code": 20000
+    },
+    "processed_at": "2026-12-08T12:58:40+00:00",
+    "recipient": {
+        "name": "Richard R."
+    },
+    "cards": [
+        {
+            "scheme": "visa",
+            "account_number": "4111111111111112",
+            "account_number_type": "pan",
+            "currency": "EUR"
+        }
+    ]
+}
+```
+After the sender has confirmed the recipient, the following will debit EUR 100.00 from the sender's card for a transfer to the recipient's card:
 ```shell
 curl -X POST https://gateway.test.clearhaus.com/debits \
      -u <your-api-key>: \

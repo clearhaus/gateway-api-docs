@@ -17,14 +17,14 @@ Example: "Doe Jane A." (last name, first name, optional middle initial).
 {{% /description_details %}}
 
 {{% description_term %}}recipient[account_number] {{% regex %}}[\x20-\x7E]{1,34} [ASCII printable characters](https://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters){{% /regex %}}{{% /description_term %}}
-{{% description_details %}}The recipient's account number, i.e. an identification of the account being funded by the debit. For person-to-person money transfers, this is the recipient's card number (12–19 digits).
+{{% description_details %}}The recipient's account number, i.e. an identification of the account being funded by the debit. For person-to-person money transfers, this is the recipient's card number (PAN) or token account number (TAN), e.g. from a [lookup](#lookups).
 {{% regex_optional %}}Debits: Required.{{% /regex_optional %}}
-{{% regex_optional %}}Credits: Not allowed; the recipient's card is given by `card[pan]`.{{% /regex_optional %}}
+{{% regex_optional %}}Credits: Not allowed; the recipient's card is given by `card` or `token`.{{% /regex_optional %}}
 {{% /description_details %}}
 
-{{% description_term %}}recipient[account_number_type] {{% regex %}}(other|rtn_and_ban|iban|pan|email|phone_number|ban_and_bic|wallet_id|social_network_id){{% /regex %}}{{% /description_term %}}
+{{% description_term %}}recipient[account_number_type] {{% regex %}}(other|rtn_and_ban|iban|pan|tan|email|phone_number|ban_and_bic|wallet_id|social_network_id){{% /regex %}}{{% /description_term %}}
 {{% description_details %}}The recipient's account number type.
-{{% regex_optional %}}Debits: Required for Mastercard and for person-to-person money transfers, where it must be `pan`; otherwise optional.{{% /regex_optional %}}
+{{% regex_optional %}}Debits: Required for Mastercard and for person-to-person money transfers, where it must be `pan` or `tan`; otherwise optional.{{% /regex_optional %}}
 {{% regex_optional %}}Credits: Not allowed.{{% /regex_optional %}}
 {{% /description_details %}}
 

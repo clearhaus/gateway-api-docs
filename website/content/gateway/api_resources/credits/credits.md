@@ -12,6 +12,8 @@ POST https://gateway.clearhaus.com/credits
 For merchants set up for person-to-person money transfers, every credit completes a person-to-person money transfer. See [Person-to-person money transfers](#person_to_person_transfers).
 
 ##### Parameters
+Exactly one of `card` or `token` must be used, except for person-to-person money transfers with `debit[id]`, where the recipient's card or token is taken from the debit. `token` is only for person-to-person money transfers.
+
 {{% description_list %}}
 {{% description_term %}}amount{{% regex %}}[1-9][0-9]{,8}{{% /regex %}}{{% /description_term %}}
 {{% description_details %}}Amount in minor units of given currency (e.g. cents if in Euro).
@@ -69,6 +71,21 @@ For merchants set up for person-to-person money transfers, every credit complete
 {{% description_term %}}card[name] {{% regex %}}[A-Za-z0-9 ]{1,30}{{% /regex %}}{{% /description_term %}}
 {{% description_details %}}Name on card.
 {{% regex_optional %}}Required for Mastercard Payment of Winnings (PoW) and for Mastercard cross-border non-PoW.{{% /regex_optional %}}
+{{% /description_details %}}
+
+{{% description_term %}}token[tan] {{% regex %}}[0-9]{12,19}{{% /regex %}}{{% /description_term %}}
+{{% description_details %}}Token account number (TAN) of the recipient's token, e.g. from a [lookup](#lookups).
+{{% regex_optional %}}Only for person-to-person money transfers.{{% /regex_optional %}}
+{{% /description_details %}}
+
+{{% description_term %}}token[expire_month] {{% regex %}}[0-9]{2}{{% /regex %}}{{% /description_term %}}
+{{% description_details %}}Expiry month of the token.
+{{% regex_optional %}}Optional.{{% /regex_optional %}}
+{{% /description_details %}}
+
+{{% description_term %}}token[expire_year] {{% regex %}}20[0-9]{2}{{% /regex %}}{{% /description_term %}}
+{{% description_details %}}Expiry year of the token.
+{{% regex_optional %}}Optional.{{% /regex_optional %}}
 {{% /description_details %}}
 
 {{% /description_list %}}
