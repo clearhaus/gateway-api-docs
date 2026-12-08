@@ -17,7 +17,7 @@ Starting TBD, for debits for person-to-person money transfers:
 - `text_on_statement` is not allowed; the text on the sender's bank statement is generated from `recipient[name]`.
 - A debit cannot be refunded once its money has been credited to the recipient.
 
-See [Debits](#debits), [Sender information](#sender_information), [Recipient information](#recipient_information) and [Debit refunds](#debit_refunds) for details.
+See [Person-to-person money transfers](#person_to_person_transfers) and [Sender and recipient information](#sender_recipient_information) for details.
 
 #### Addition of person-to-person parameters to credits
 Starting TBD, every credit from a merchant set up for person-to-person money
@@ -26,9 +26,8 @@ the Clearhaus debit that funded it, and `funding_transaction_id` to a funding
 transaction with another acquirer. Sender information, including
 `sender[account_number]` and `sender[source_of_funds]`, and recipient
 information are required, but are taken from the debit if `debit[id]` is
-present. See [Credits](#credits),
-[Sender information](#credit_sender_information) and
-[Recipient information](#credit_recipient_information) for details.
+present. See [Person-to-person money transfers](#person_to_person_transfers) and
+[Sender and recipient information](#sender_recipient_information) for details.
 
 #### Addition of Account Name Validation
 Starting 2026-11-20, a new `validations` resource can be used to check whether a
