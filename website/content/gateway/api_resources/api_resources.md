@@ -5,7 +5,7 @@ anchor: "resources"
 weight: 205
 ---
 # API Resources
-Our API offers nine different resources:
+Our API offers ten different resources:
 
 - [Authorizations](#authorizations)
 - [Captures](#captures)
@@ -15,4 +15,5 @@ Our API offers nine different resources:
 - [Debit refunds](#debit_refunds)
 - [Credits](#credits)
 - [Validations](#validations)
+- [Lookups](#lookups)
 - [Account](#account)
