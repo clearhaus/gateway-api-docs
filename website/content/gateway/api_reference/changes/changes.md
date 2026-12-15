@@ -10,11 +10,23 @@ Follow coming changes on the [source code repository](https://github.com/clearha
 
 Sorted by descending timestamp.
 
+#### SCA from the `token` ECI
+Starting 2026-12-09, a cardholder-initiated `token` authorization without 3-D Secure
+has `sca` `provided` set to `true` when `token[eci]` is `05` for Visa, or `02` or `06`
+for Mastercard. Merchant-initiated and subsequent-in-series authorizations are not
+affected. See [Method: token](#method-token).
+
 #### Addition of Account Name Validation
 Starting 2026-11-20, a new `validations` resource can be used to check whether a
 cardholder's name matches the name held by the issuing bank for a Visa or
 Mastercard card. Account Name Validation must be enabled for your account. See
 [Validations](#validations) for details.
+
+#### Mastercard ECI on `token` accepted again
+Starting 2026-11-04, `token[eci]` (and the deprecated `token[m4m][eci]`) accepts `02`,
+`06` and `07` for Mastercard tokens. It replaces the removal of `token[m4m][eci]` from
+2024-06-03 below. The ECI is used to determine `sca` and `liable_for_fraud_disputes`,
+and is not sent to the issuer. See [Method: token](#method-token).
 
 #### Expansion of `clicktopay` payment method
 Starting 2026-10-12, the `clicktopay` payment method has been expanded:
