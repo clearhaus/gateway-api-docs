@@ -10,6 +10,31 @@ Follow coming changes on the [source code repository](https://github.com/clearha
 
 Sorted by descending timestamp.
 
+#### Person-to-person money transfer requirements for debits
+Starting TBD, for debits for person-to-person money transfers:
+- `sender[name]`, `sender[city]` and `sender[country]` are required, also for domestic debits.
+- `recipient[account_number_type]` is required and must be one of the new values `pan` or `tan`, with `recipient[account_number]` containing the recipient's card number or token account number.
+- `text_on_statement` is not allowed; the text on the sender's bank statement is generated from `recipient[name]`.
+- A debit cannot be refunded once its money has been credited to the recipient.
+
+See [Person-to-person money transfers](#person_to_person_transfers) and [Sender and recipient information](#sender_recipient_information) for details.
+
+#### Addition of lookups
+Starting TBD, a new `lookups` endpoint can be used by merchants set up for
+person-to-person money transfers to find a recipient's card from a phone number
+or email address. See [Lookups](#lookups) for details.
+
+#### Addition of person-to-person parameters to credits
+Starting TBD, every credit from a merchant set up for person-to-person money
+transfers is a person-to-person money transfer. `debit[id]` links the credit to
+the Clearhaus debit that funded it, and `funding_transaction_id` to a funding
+transaction with another acquirer. The recipient's token can be given with
+`token[tan]` instead of `card[pan]`. Sender information, including
+`sender[account_number]` and `sender[source_of_funds]`, and recipient
+information are required, but are taken from the debit if `debit[id]` is
+present. See [Person-to-person money transfers](#person_to_person_transfers) and
+[Sender and recipient information](#sender_recipient_information) for details.
+
 #### Addition of Account Name Validation
 Starting 2026-11-20, a new `validations` resource can be used to check whether a
 cardholder's name matches the name held by the issuing bank for a Visa or
