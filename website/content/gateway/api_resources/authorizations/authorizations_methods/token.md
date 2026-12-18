@@ -53,15 +53,19 @@ The required values are found in:
 | SCOF     | `encryptedPayload.token.tokenExpirationYear`     |
 {{% /description_details %}}
 
-{{% description_term %}}token[eci] {{% regex %}}0[57]{{% /regex %}}{{% /description_term %}}
+{{% description_term %}}token[eci] {{% regex %}}0[2567]{{% /regex %}}{{% /description_term %}}
 {{% description_details %}}Electronic Commerce Indicator.
 
+Visa tokens accept `05` and `07`. Mastercard tokens accept `02`, `06` and `07`.
 
 | Response | Found in  | Required for CITs |
 | ------   | --------- | ---- |
 | VTS      | `cryptogramInfo.eci`    | Yes, otherwise optional (defaults to `07`) |
-| MDES     | N/A | |
-| SCOF     | N/A | |
+| MDES     | The ECI returned with the cryptogram | Optional |
+| SCOF     | The ECI returned in the `checkout` response | Optional |
+
+For Mastercard, the ECI is used to determine `sca` and `liable_for_fraud_disputes`
+(see below), but it is not sent to the issuer.
 {{% /description_details %}}
 
 
@@ -71,7 +75,7 @@ The required values are found in:
 Visa specific name: Token Authentication Verification Value (TAVV).
 
 Mastercard specific name: Digital Secure Remote Payments (DSRP) cryptogram.
-For Mastercard only DSRP cryptograms are supported. The value must start with `[A-P]` to be a DSRP cryptogram.
+For Mastercard only DSRP cryptograms are supported. The value must start with `[A-PU]` to be a DSRP cryptogram.
 
 
 
@@ -99,5 +103,19 @@ Merchant identifier such as business website URL or reverse domain name (e.g. co
 {{% regex_optional %}}Optional{{% /regex_optional %}}
 {{% /description_details %}}
 {{% /description_list %}}
+
+{{% notice %}}
+**Notice**: A cardholder-initiated authorization made with `token` is strongly
+authenticated (SCA in PSD2) if `token[eci]` is `05` for Visa, or `02` or `06` for
+Mastercard. This is reflected in `sca` `provided` in the response.
+
+- If `token[3dsecure][v2]` is supplied, the 3-D Secure result decides `sca` instead
+  of `token[eci]`.
+- A merchant-initiated or subsequent-in-series authorization is never strongly
+  authenticated by `token[eci]`, as it carries the ECI of the authorization that set
+  it up.
+- `liable_for_fraud_disputes` is `issuer` for ECI `02` and `05`, and `merchant`
+  otherwise.
+{{% /notice %}}
 
 

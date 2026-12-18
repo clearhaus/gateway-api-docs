@@ -98,3 +98,13 @@ See [Authentication: [3dsecure]](#authentication-3dsecure).
 {{% notice %}}
 **Notice**: Signing is required to use the `clicktopay` payment method.
 {{% /notice %}}
+
+{{% notice %}}
+**Notice**: An authorization made with `clicktopay` is strongly authenticated (SCA in
+PSD2) if the Click to Pay ECI is `05` for Visa, or `02` or `06` for Mastercard, or if
+the supplied 3-D Secure data is strongly authenticated. This is reflected in `sca`
+`provided` in the response. The Click to Pay ECI is `clicktopay[eci]`, or `eci` in
+`clicktopay[assurance_data]`.
+
+`liable_for_fraud_disputes` is `issuer` for ECI `02` and `05`.
+{{% /notice %}}
